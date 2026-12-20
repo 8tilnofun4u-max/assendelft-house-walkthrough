@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
-  "build": "coffee-clearance-r8",
+  "version": "1.0.8",
+  "build": "hatch-centered-r9",
   "releaseDate": "2026-12-20",
   "primaryRelease": "GitHub Pages"
 }

@@ -80,7 +80,7 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  wallZ(upper,4.10,2.22,4.68,2.25,[{a:2.35,b:3.16,top:2.04}],'white',y);door(upper,'Rear bedroom','z',4.10,2.38,.75,y,'whiteTrim',1,1.65,false,true);wallX(upper,2.22,4.16,7.06,2.25,[],'white',y);
  ceiling(upper,-.025,4.655,1.05,7.06,y+2.28);
  // Closed attic access between the bedroom entrances, flush beneath the landing ceiling.
- const hatch=group(upper,3.35,y+2.211,3.40);hatch.name='Landing attic access hatch';ceilings.push(hatch);
+ const hatch=group(upper,2.775,y+2.211,3.43);hatch.name='Landing attic access hatch';ceilings.push(hatch);
  box(hatch,.70,.012,1.02,0,0,0,new T.MeshStandardMaterial({color:0xb5b3aa,roughness:.9}));box(hatch,.67,.014,.99,0,-.008,0,'whiteTrim');
  box(hatch,.625,.012,.945,0,-.016,0,'ivory');
  for(const xx of [-.19,.19])box(hatch,.07,.009,.025,xx,-.027,-.456,'whiteTrim');
