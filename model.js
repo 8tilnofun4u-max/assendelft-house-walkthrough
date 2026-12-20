@@ -157,8 +157,8 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  line(utility,[-.10,2.17,0],[-.10,2.58,0],.043,'whiteTrim');line(utility,[.10,2.17,0],[.10,2.58,0],.043,'black');
  const utilityPanel=box(k,.63,2.65,.025,4.31,1.325,6.66,'whiteTrim',true);utilityPanel.name='Thin painted wooden utility partition';box(k,.63,.025,.04,4.31,.91,6.66,'wood');
  const fridge=cabinet(k,2.48,0,6.86,.61,1.84,.61,Math.PI/2,'whiteTrim');box(fridge,.58,.02,.02,0,1.35,.34,'steel');
- box(k,.30,.40,.34,4.28,1.13,6.78,'black',false,.02);box(k,.03,.20,.25,4.08,1.13,6.78,'screen');cyl(k,.052,.09,4.05,.99,6.78,'ceramic');
- cyl(k,.09,.19,2.47,1.03,4.81,'steel');plant(k,2.47,.94,5.42,.19);
+ const coffeeMachine=group(k,2.43,.9325,4.80,Math.PI/2);coffeeMachine.name='Coffee machine on opposite lower cabinet';box(coffeeMachine,.30,.40,.34,0,.20,0,'black',false,.02);box(coffeeMachine,.24,.20,.015,0,.20,.178,'screen');cyl(coffeeMachine,.052,.09,0,.045,.23,'ceramic');
+ cyl(k,.09,.19,4.30,1.03,4.81,'steel');plant(k,2.47,.94,5.42,.19);
  for(const zz of [4.25,6.45]){cyl(ground,.07,.015,3.4,2.70,zz,'light');const l=new T.PointLight('#ffefd3',4.5,4,1.8);l.position.set(3.4,2.5,zz);ground.add(l);}
  // Entrance, downstairs bedroom and bathroom.
  const hall=group(ground,0,0,0,0,true);const shoes=cabinet(hall,.18,0,5.98,.75,.48,.30,Math.PI/2,'wood');shoes.name='Relocated shoe cabinet';const coatBoard=group(hall,.055,0,5.98,Math.PI/2);coatBoard.name='Coat board above shoe cabinet';for(let i=0;i<7;i++)box(coatBoard,.085,1.08,.025,(i-3)*.10,1.49,0,'wood',false,.004);box(coatBoard,.77,.035,.18,0,2.05,.065,'wood',false,.008);for(const xx of [-.25,0,.25]){line(coatBoard,[xx,1.77,.02],[xx,1.73,.085],.012,'steel');line(coatBoard,[xx,1.73,.085],[xx,1.79,.10],.012,'steel');}
