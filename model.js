@@ -59,7 +59,14 @@ export function buildHouse(scene){
  wallZ(ground,4.43,0,1.35,2.75,[{a:.30,b:1.10,top:2.06}]);const greenDoor=door(ground,'Hall cupboard','z',4.43,.33,.74,0,'cupboardGreen',-1);
  const mirrorShape=new T.Shape();mirrorShape.moveTo(-.145,-.60);mirrorShape.lineTo(.145,-.60);mirrorShape.lineTo(.145,.48);mirrorShape.absarc(0,.48,.145,0,Math.PI,false);mirrorShape.lineTo(-.145,-.60);const mirror=new Reflector(new T.ShapeGeometry(mirrorShape,24),{textureWidth:256,textureHeight:512,color:0xe9e9df,clipBias:.003});mirror.position.set(.37,1.04,.032);mirror.name='Green door mirror';greenDoor.hinge.add(mirror);box(greenDoor.hinge,.325,1.24,.014,.37,1.04,.020,'brass');
 wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.68,.64,0,'trim',1);wallZ(ground,3.47,1.36,2.05,2.75);
- box(ground,1.00,2.60,.31,.50,1.30,.16,'white',true);door(ground,'Front cupboard','z',.33,.12,.76,0,'whiteTrim',1);
+ const frontStorage=group(ground,0,0,0);frontStorage.name='Fixed brown front storage door';frontStorage.userData.fixed=true;
+ box(frontStorage,1.00,2.60,.31,.50,1.30,.16,'white',true);
+ for(const yy of [.40,.85,1.30,1.75])box(frontStorage,.70,.025,.22,.50,yy,.17,'wood');
+ box(frontStorage,.34,.22,.13,.50,1.90,.20,'steel');box(frontStorage,.25,.018,.012,.50,1.94,.272,'black');
+ box(frontStorage,.76,2.02,.042,.50,1.01,.35,'entranceWood',false,.008);
+ opening(frontStorage,'z',.35,.095,.905,0,2.09,0,'entranceWood',false);
+ for(const yy of [.42,1.58])box(frontStorage,.63,.018,.048,.50,yy,.35,'entranceWood');
+ box(frontStorage,.025,.14,.035,.79,1.0,.39,'steel',false,.004);
  for(const [x0,x1,z0,z1] of [[0,1.33,0,9.82],[2.12,4.63,0,9.82],[1.33,2.12,0,3.70],[1.33,2.12,5.58,9.82]])ceiling(ground,x0,x1,z0,z1,2.78);
  // White skirting, dark exposed living-room beams.
  for(const x of [.02,4.61])box(ground,.025,.11,9.8,x,.055,4.91,'whiteTrim');for(const z of [.03,3.4])box(ground,4.58,.11,.025,2.31,.055,z,'whiteTrim');for(let x=.45;x<4.4;x+=.87){const beam=box(ground,.105,.13,3.42,x,2.66,1.72,'darkWood');beam.name='Living longitudinal beam';}for(let x=.20;x<4.5;x+=.29){const seam=box(ground,.006,.003,3.40,x,2.744,1.71,'ivory');seam.name='Living ceiling seam';}for(const z of [.10,3.38])box(ground,4.55,.14,.12,2.315,2.67,z,'darkWood');
@@ -72,6 +79,13 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  wallZ(upper,2.76,0,4.68,2.25,[{a:2.40,b:3.18,top:2.04}],'white',y);door(upper,'Main bedroom','z',2.76,2.42,.74,y,'whiteTrim',1,1.65,false,true);
  wallZ(upper,4.10,2.22,4.68,2.25,[{a:2.35,b:3.16,top:2.04}],'white',y);door(upper,'Rear bedroom','z',4.10,2.38,.75,y,'whiteTrim',1,1.65,false,true);wallX(upper,2.22,4.16,7.06,2.25,[],'white',y);
  ceiling(upper,-.025,4.655,1.05,7.06,y+2.28);
+ // Closed attic access between the bedroom entrances, flush beneath the landing ceiling.
+ const hatch=group(upper,3.35,y+2.211,3.40);hatch.name='Landing attic access hatch';ceilings.push(hatch);
+ box(hatch,.70,.012,1.02,0,0,0,new T.MeshStandardMaterial({color:0xb5b3aa,roughness:.9}));box(hatch,.67,.014,.99,0,-.008,0,'whiteTrim');
+ box(hatch,.625,.012,.945,0,-.016,0,'ivory');
+ for(const xx of [-.19,.19])box(hatch,.07,.009,.025,xx,-.027,-.456,'whiteTrim');
+ const hatchPull=new T.Mesh(new T.TorusGeometry(.018,.003,6,20),M.steel);hatchPull.rotation.x=Math.PI/2;hatchPull.position.set(0,-.025,.36);hatch.add(hatchPull);
+
  // Front bedroom ceiling drops toward the street windows (photo-guided profile).
  const frontCeiling=group(upper,0,0,0);frontCeiling.name='Main bedroom sloping ceiling';ceilings.push(frontCeiling);
  const frontProfile={lowHeight:1.78,highHeight:2.25,run:1.05,windowHead:1.67};frontCeiling.userData.profile=frontProfile;
@@ -95,8 +109,7 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  // The owner-confirmed doorless third space opens beside the top of the stairs.
  const sideSpace=group(upper,0,0,0);sideSpace.name='Doorless upstairs side-space partition';
  wallX(sideSpace,1.30,3.74,5.58,2.25,[],'white',y,.10);
- wallZ(sideSpace,3.74,0,1.30,2.25,[{a:.15,b:1.10,top:2.05}],'white',y,.10);
- opening(sideSpace,'z',3.74,.15,1.10,0,2.05,y,'whiteTrim',false);
+ // Fully open to the landing: no transverse wall, lintel or door surround.
  // Living room: sofa and armchair opposite TV/fireplace, coffee table and cabinet.
  sofa(ground,.46,0,1.58,1.84,Math.PI/2);armchair(ground,.63,0,2.86,Math.PI/2-.18);const coffee=table(ground,1.75,0,1.65,.73,1.20);plant(coffee,0,.5,0,.18);box(ground,2.0,.012,2.35,1.83,.014,1.71,'rug');
  const lc=group(ground,0,0,0,0,true);cabinet(lc,1.48,0,3.12,.90,.76,.43,Math.PI,'wood');const low=group(lc,4.30,0,3.47/2,-Math.PI/2);low.name='Low open TV cabinet';for(const yy of [.10,.34,.64])box(low,1.00,.035,.46,0,yy,0,'wood',false,.01);for(const xx of [-.48,.48])box(low,.035,.54,.46,xx,.37,0,'wood');box(low,1,.54,.02,0,.37,-.23,'wood');box(low,1,.64,.46,0,.32,0,new T.MeshBasicMaterial({visible:false}),true);box(low,.48,.12,.27,0,.23,0,'black');const livingTV=tv(lc,4.25,.955,3.47/2,.95,-Math.PI/2);livingTV.name='Living room TV';
@@ -115,7 +128,20 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  for(const z of [4.98,5.56,6.14]){const g=cabinet(k,4.46,1.52,z,.58,.66,.31,-Math.PI/2,'whiteTrim');g.name='Kitchen tall wall unit';}const shortUnit=cabinet(k,4.46,1.91,4.43,.58,.27,.31,-Math.PI/2,'whiteTrim');shortUnit.name='Kitchen short wall unit';
  const alcove=box(k,.72,P.groundHeight,.10,4.27,P.groundHeight/2,4.16,'tileBlack',true);alcove.name='Cooker alcove separating wall';const cookerOtherWall=box(k,.72,P.groundHeight,.10,4.27,P.groundHeight/2,3.40,'tileBlack',true);cookerOtherWall.name='Cooker alcove second side wall';const hoodHousing=box(k,.72,.72,.66,4.27,2.39,3.78,'tileBlack',true);hoodHousing.name='Tiled extractor enclosure';
  // Oven/cooktop on the front end of the right-hand run.
- const ovenBody=box(k,.60,.91,.60,4.31,.475,3.78,'steel',true,.008);ovenBody.name='Complete oven body';box(k,.025,.82,.56,4.003,.45,3.78,'steel');box(k,.027,.41,.42,3.984,.48,3.78,'screen');box(k,.04,.025,.34,3.96,.76,3.78,'steel');for(const zz of [3.64,3.92]){const dial=cyl(k,.035,.025,3.965,.845,zz,'black',.035,24);dial.rotation.z=Math.PI/2;}box(k,.025,.065,.54,3.99,.052,3.78,'black');box(k,.50,.015,.52,4.31,.945,3.78,'black');for(const [dx,dz] of [[-.13,-.14],[.13,-.14],[-.13,.14],[.13,.14]]){const ring=new T.Mesh(new T.TorusGeometry(.079,.009,6,22),M.steel);ring.rotation.x=Math.PI/2;ring.position.set(4.31+dx,.963,3.78+dz);k.add(ring);}
+ // Separate built-in oven and hob, fitted into a white base unit beneath the tiled ledge.
+ const ovenBody=box(k,.60,.91,.60,4.31,.475,3.78,'whiteTrim',true,.008);ovenBody.name='Complete oven body';
+ const ovenFrame=group(k,0,0,0);ovenFrame.name='Built-in oven white surround';
+ for(const zz of [3.505,4.055])box(ovenFrame,.035,.82,.05,3.993,.48,zz,'whiteTrim');
+ box(ovenFrame,.035,.12,.60,3.993,.08,3.78,'whiteTrim');
+ box(k,.029,.70,.49,3.971,.52,3.78,'steel',false,.008);
+ box(k,.032,.11,.49,3.950,.835,3.78,'steel');
+ box(k,.034,.40,.41,3.947,.48,3.78,'screen');
+ box(k,.045,.025,.35,3.920,.725,3.78,'steel',false,.005);
+ for(const zz of [3.63,3.93]){const dial=cyl(k,.027,.023,3.923,.835,zz,'black',.027,24);dial.rotation.z=Math.PI/2;}
+ const tiledLedge=box(k,.72,.055,.66,4.27,.950,3.78,'tileBlack');tiledLedge.name='Tiled inset hob ledge';
+ box(k,.50,.014,.50,4.29,.984,3.78,'steel');
+ for(const [dx,dz] of [[-.12,-.13],[.12,-.13],[-.12,.13],[.12,.13]]){cyl(k,.049,.012,4.29+dx,.997,3.78+dz,'black',.049,24);const ring=new T.Mesh(new T.TorusGeometry(.070,.007,8,24),M.black);ring.rotation.x=Math.PI/2;ring.position.set(4.29+dx,1.010,3.78+dz);k.add(ring);for(const off of [-.045,.045])box(k,.15,.012,.010,4.29+dx,1.024,3.78+dz+off,'black');}
+
  const cookerBack=box(k,.02,1.12,.66,4.615,1.50,3.78,'tileBlack');cookerBack.name='Cooker alcove tiled back';box(k,.56,.07,.58,4.28,1.995,3.78,'steel');box(k,.46,.012,.46,4.28,1.953,3.78,'black');for(let i=0;i<14;i++)box(k,.43,.005,.009,4.28,1.945,3.57+i*.032,'steel');box(k,.012,.045,.58,3.989,1.995,3.78,'steel');
  // Sink: inset dark basin, raised stainless rim and curved tap.
  box(k,.45,.022,.74,4.30,.946,5.76,'steel',false,.035);box(k,.34,.024,.57,4.30,.96,5.76,'black',false,.06);box(k,.28,.015,.48,4.30,.97,5.76,'steel',false,.06);cyl(k,.026,.33,4.53,1.12,5.80,'steel');line(k,[4.53,1.28,5.8],[4.30,1.28,5.8],.023,'steel');line(k,[4.30,1.28,5.8],[4.30,1.20,5.8],.023,'steel');
@@ -140,7 +166,13 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  const bath=group(ground,0,0,0,0,true);box(bath,1.01,.018,2.84,.515,.018,8.37,'tileBlack');box(bath,.012,2.43,2.83,.018,1.22,8.37,'tile');const bathRearTiles=group(bath,0,0,0);bathRearTiles.name='Bathroom tiles around window';box(bathRearTiles,1.0,1.90,.013,.51,.955,9.80,'tile');box(bath,.012,2.43,.97,1.022,1.22,9.30,'tile');
  // Compact white basin and cupboard at bathroom front.
  cabinet(bath,.52,0,7.15,.64,.65,.35,0,'whiteTrim');ball(bath,.32,.10,.23,.52,.78,7.13,'ceramic');ball(bath,.22,.025,.14,.52,.855,7.16,'steel');line(bath,[.52,.83,6.99],[.52,1.01,6.99],.018,'steel');box(bath,.65,.58,.025,.52,1.43,6.99,'steel');box(bath,.59,.52,.03,.52,1.43,7.01,'glass');
- const toilet=group(bath,.30,0,7.98,Math.PI/2);toilet.name='Bathroom toilet';toilet.userData.facingAuthored=[1,0];box(toilet,.38,.47,.12,-.08,.79,-.13,'ceramic',true,.025);ball(toilet,.22,.21,.33,0,.39,0,'ceramic');const seat=new T.Mesh(new T.TorusGeometry(.16,.035,8,24),M.ceramic);seat.scale.set(1,1.45,1);seat.rotation.x=-Math.PI/2;seat.position.set(0,.57,.06);toilet.add(seat);
+ const toilet=group(bath,.30,0,7.98,Math.PI/2);toilet.name='Bathroom toilet';toilet.userData.facingAuthored=[1,0];
+ const tank=box(toilet,.38,.43,.14,0,.735,-.22,'ceramic',true,.025);tank.name='Centered toilet cistern';
+ box(toilet,.40,.035,.16,0,.961,-.22,'ceramic',false,.014);cyl(toilet,.020,.008,0,.983,-.22,'steel',.020,24);
+ ball(toilet,.13,.19,.16,0,.19,-.015,'ceramic');ball(toilet,.205,.135,.285,0,.335,.045,'ceramic');
+ const bowl=ball(toilet,.135,.012,.205,0,.447,.072,'white');bowl.name='Toilet bowl recess';
+ const seat=new T.Mesh(new T.TorusGeometry(.155,.025,12,40),M.ceramic);seat.scale.set(1,1.42,1);seat.rotation.x=-Math.PI/2;seat.position.set(0,.465,.06);toilet.add(seat);
+
  box(bath,.96,.035,.92,.52,.05,9.31,'tileBlack');cyl(bath,.035,.005,.55,.072,9.42,'steel');line(bath,[.08,1.0,9.15],[.08,2.05,9.15],.018,'steel');line(bath,[.08,2.05,9.15],[.30,2.05,9.15],.018,'steel');cyl(bath,.08,.015,.30,2.04,9.15,'steel');
  for(let i=0;i<7;i++)box(bath,.055,1.64,.025,.68+i*.046,.95,8.89,'blueFabric');line(bath,[.02,1.84,8.89],[1.02,1.84,8.89],.015,'steel');
  // First-floor furnishings: two beds, wardrobes and the office workstation.
@@ -165,7 +197,7 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  box(outside,5.23,.16,10.67,2.315,-.10,15.355,'paving');box(outside,6,.16,1.7,2.315,-.10,-.96,'paving');box(outside,.75,.12,14,5.05,-.08,16.9,'paving');
  for(const x of [-.25,4.91]){for(let z=10.05;z<20.5;z+=.14)box(outside,.035,1.72,.13,x,.86,z,'fence');for(let z=10.12;z<20.5;z+=1.75)box(outside,.09,1.86,.09,x,.93,z,'darkWood');for(const yy of [.40,1.32])box(outside,.07,.07,10.67,x,yy,15.35,'darkWood');}
  const gardenFurniture=group(outside,0,0,0,0,true);for(const [x,z] of [[.06,11.4],[.10,13.4],[4.52,18.3],[.08,19.7]])plant(gardenFurniture,x,0,z,.55);box(gardenFurniture,.45,.25,1.75,.08,.12,13.2,'soil');
- const shedZ=21.74;box(outside,4.43,.14,1.90,2.315,-.07,shedZ,'paving');const frontZ=shedZ-.95,rearZ=shedZ+.95;wallZ(outside,frontZ,.0,4.63,2.33,[{a:.38,b:1.26,sill:1.20,top:1.83},{a:1.81,b:2.65,sill:0,top:2.10},{a:3.12,b:3.99,sill:1.20,top:1.83}],'brick',0,.17);wallZ(outside,rearZ,.0,4.63,2.33,[{a:.72,b:1.58,sill:0,top:2.10}],'white',0,.17);wallX(outside,.0,frontZ,rearZ,2.33,[],'white',0,.17);wallX(outside,4.63,frontZ,rearZ,2.33,[],'white',0,.17);for(const [a,b] of [[.38,1.26],[3.12,3.99]])opening(outside,'z',frontZ-.08,a,b,1.20,1.83);door(outside,'Outer shed entrance','z',rearZ,.75,.80,0,'whiteTrim',1);door(outside,'Shed','z',frontZ,1.84,.78,0,'whiteTrim',-1,0,true,true);const sr=ceiling(outside,-.15,4.78,frontZ-.15,rearZ+.15,2.37);sr.material=M.roof;
+ const shedZ=21.74;box(outside,4.43,.14,1.90,2.315,-.07,shedZ,'paving');const frontZ=shedZ-.95,rearZ=shedZ+.95;wallZ(outside,frontZ,.0,4.63,2.33,[{a:.38,b:1.26,sill:1.20,top:1.83},{a:1.81,b:2.65,sill:0,top:2.10},{a:3.12,b:3.99,sill:1.20,top:1.83}],'brick',0,.17);wallZ(outside,rearZ,.0,4.63,2.33,[{a:.72,b:1.58,sill:0,top:2.10}],'white',0,.17);wallX(outside,.0,frontZ,rearZ,2.33,[],'white',0,.17);wallX(outside,4.63,frontZ,rearZ,2.33,[],'white',0,.17);for(const [a,b] of [[.38,1.26],[3.12,3.99]])opening(outside,'z',frontZ-.08,a,b,1.20,1.83);door(outside,'Outer shed entrance','z',rearZ,.75,.80,0,'whiteTrim',1,1.50);door(outside,'Shed','z',frontZ,1.84,.78,0,'whiteTrim',-1,0,true,true);const sr=ceiling(outside,-.15,4.78,frontZ-.15,rearZ+.15,2.37);sr.material=M.roof;
  const shedStuff=group(outside,0,0,0,0,true);cabinet(shedStuff,.42,0,shedZ,.54,1.2,.40,Math.PI/2,'whiteTrim');const bikes=group(shedStuff,0,0,0);bikes.name='Bicycles on opposite shed side';for(const x of [3.30,3.95]){box(bikes,.35,.85,1.10,x,.425,shedZ,new T.MeshBasicMaterial({visible:false}),true);for(const z of [shedZ-.28,shedZ+.28]){const wheel=new T.Mesh(new T.TorusGeometry(.22,.025,8,24),M.black);wheel.rotation.y=Math.PI/2;wheel.position.set(x,.26,z);bikes.add(wheel);}line(bikes,[x,.28,shedZ-.27],[x,.60,shedZ+.08],.023,'steel');line(bikes,[x,.60,shedZ+.08],[x,.28,shedZ+.27],.023,'steel');}
  // Main roof is an external cap, hidden with ceiling toggle / dollhouse view.
  const roof=new T.Group();roof.name='Continuous pitched tent roof';upper.add(roof);
