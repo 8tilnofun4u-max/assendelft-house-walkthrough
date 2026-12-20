@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#183c36"><meta name="description" content="Explore Dorpsstraat 1042 in a dimension-based, photo-guided house walkthrough."><title>Dorpsstraat 1042 · House walkthrough</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body>
+<div id="viewport" aria-label="Interactive three-dimensional house"></div>
+<header><div class="brand"><span class="brand-mark">⌂</span><div><h1>Dorpsstraat 1042</h1><p>ASSENDELFT <span>·</span> A house to explore</p></div></div><nav aria-label="View mode"><button id="walk" class="active">Walk</button><button id="overview">Dollhouse</button><button id="plans">Floor plans</button><button id="photos">Photos</button></nav><button id="menu" class="icon" aria-label="Show rooms and settings">☰</button></header>
+<aside id="sidebar"><div class="eyebrow">EXPLORE THE HOUSE</div><div class="floor-switch"><button data-level="0" class="active">Ground floor</button><button data-level="1">First floor</button><button data-level="2">Outside</button></div><div id="room-list"></div><div class="settings"><label><input id="furniture" type="checkbox" checked> Show furniture</label><label><input id="ceilings" type="checkbox" checked> Show ceilings</label><label>Graphics<select id="quality"><option value="high">High</option><option value="balanced">Balanced</option></select></label><button id="reset">Reset viewpoint</button></div><button id="about" class="text-link">About the reconstruction</button><div class="sidebar-note">Built from the official floor plans and photographs. Some details are approximate.</div></aside>
+<div id="location"><span class="location-dot"></span><div><strong id="room-name">Living room</strong><small id="room-meta">Ground floor · ceiling 2.75 m</small></div></div>
+<div id="compass" title="Camera heading">N<span id="needle">↑</span></div>
+<div id="crosshair">+</div><button id="door-action" hidden>Open door <kbd>F</kbd></button>
+<div id="hint"><span id="desktop-hint"><kbd>W A S D</kbd> move <span>·</span> Hold mouse to look · release / Esc for cursor <span>·</span> <kbd>F</kbd> open doors <span>·</span> <kbd>Shift</kbd> faster</span><span id="touch-hint">Left thumb to move · swipe the view to look</span><button id="hide-hint" aria-label="Hide help">×</button></div>
+<button id="help" class="icon floating" aria-label="Show controls">?</button><button id="fullscreen" class="icon floating" aria-label="Toggle fullscreen">⛶</button>
+<div id="joystick" aria-label="Touch movement control"><div id="stick"></div></div>
+<div id="loading"><div class="loader-mark">⌂</div><h2>Your house, in perspective.</h2><p>Preparing the walkthrough…</p><div class="loading-bar"></div><p id="load-error" hidden></p></div>
+<dialog id="modal"><div class="modal-head"><div><div class="eyebrow" id="modal-eyebrow">HOUSE REFERENCE</div><h2 id="modal-title">Floor plans</h2></div><button id="close-modal" class="icon" aria-label="Close dialog">×</button></div><div id="modal-content"></div></dialog>
+<div id="toast" role="status"></div><output id="qa-report" hidden></output>
+<script type="module" src="app.js"></script>
+</body></html>
