@@ -70,7 +70,7 @@ wallX(ground,1.34,3.53,5.55,2.75);door(ground,'Under-stair cupboard','x',2.10,3.
  for(const [x0,x1,z0,z1] of [[0,1.33,0,9.82],[2.12,4.63,0,9.82],[1.33,2.12,0,3.70],[1.33,2.12,5.58,9.82]])ceiling(ground,x0,x1,z0,z1,2.78);
  // White skirting, dark exposed living-room beams.
  for(const x of [.02,4.61])box(ground,.025,.11,9.8,x,.055,4.91,'whiteTrim');for(const z of [.03,3.4])box(ground,4.58,.11,.025,2.31,.055,z,'whiteTrim');for(let x=.45;x<4.4;x+=.87){const beam=box(ground,.105,.13,3.42,x,2.66,1.72,'darkWood');beam.name='Living longitudinal beam';}for(let x=.20;x<4.5;x+=.29){const seam=box(ground,.006,.003,3.40,x,2.744,1.71,'ivory');seam.name='Living ceiling seam';}for(const z of [.10,3.38])box(ground,4.55,.14,.12,2.315,2.67,z,'darkWood');
- radiator(ground,2.52,0,.11,2.60);radiator(ground,3.38,0,9.69,1.36);const hallRadiator=group(ground,2.00,0,7.12);hallRadiator.name='Hall radiator on left wall';radiator(hallRadiator,0,0,0,.65,-Math.PI/2);
+ radiator(ground,2.52,0,.11,2.60);radiator(ground,3.38,0,9.69,1.36);const hallRadiator=group(ground,2.00,0,8.265);hallRadiator.name='Hall radiator on left wall';radiator(hallRadiator,0,0,0,.65,-Math.PI/2);
  // Upstairs floor with real stairwell opening. Upper exterior edges from upper plan.
  const y=P.rise;for(const [x0,x1,z0,z1] of [[-.025,1.31,0,7.06],[2.20,4.655,0,7.06],[1.31,2.20,0,3.70],[1.31,2.20,5.57,7.06]]){const f=box(upper,x1-x0,.22,z1-z0,(x0+x1)/2,y-.11,(z0+z1)/2,'upperFloor');f.material=f.material.clone();f.material.map=f.material.map.clone();f.material.map.repeat.set((x1-x0)/1.7,(z1-z0)/1.7);}
  wallX(upper,-.125,0,7.06,2.25,[],'white',y,.2);wallX(upper,4.755,0,7.06,2.25,[],'white',y,.2);
